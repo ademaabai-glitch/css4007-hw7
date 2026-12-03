@@ -1,0 +1,104 @@
+Parameters: gamma=1.0, alpha=0.1, init=0
+States: A={'label': 'A', 'player_sum': '18', 'dealer': '6', 'ace': '0'}, B={'label': 'B', 'player_sum': '20', 'dealer': '6', 'ace': '0'}, C={'label': 'C', 'player_sum': '17', 'dealer': '6', 'ace': '1'}, D={'label': 'D', 'player_sum': '17', 'dealer': '6', 'ace': '0'}, E={'label': 'E', 'player_sum': '21', 'dealer': '6', 'ace': '0'}
+Policy: A:hit, B:stick, C:hit, D:hit, E:stick
+Histories:
+  game 1 step 1: A hit -> B  r=+0
+  game 1 step 2: B stick -> END  r=+1
+  game 2 step 1: A hit -> END  r=-1
+  game 3 step 1: C hit -> D  r=+0
+  game 3 step 2: D hit -> E  r=+0
+  game 3 step 3: E stick -> END  r=+0
+  game 4 step 1: A hit -> B  r=+0
+  game 4 step 2: B stick -> END  r=-1
+
+=== Model-based learning ===
+  N(A,hit) = 3
+    -> B: count 2, P = 2/3 = 0.666667, mean R = +0.000000
+    -> END: count 1, P = 1/3 = 0.333333, mean R = -1.000000
+  N(B,stick) = 2
+    -> END: count 2, P = 2/2 = 1.000000, mean R = +0.000000
+  N(C,hit) = 1
+    -> D: count 1, P = 1/1 = 1.000000, mean R = +0.000000
+  N(D,hit) = 1
+    -> E: count 1, P = 1/1 = 1.000000, mean R = +0.000000
+  N(E,stick) = 1
+    -> END: count 1, P = 1/1 = 1.000000, mean R = +0.000000
+  Unobserved pairs: (A,stick), (B,hit), (C,stick), (D,stick), (E,hit)
+  Sweep 1:
+    V1(A) = 0.6667*(+0 + 0.0000) + 0.3333*(-1 + 0.0000) = -0.333333
+    V1(B) = 1.0000*(+0 + 0.0000) = 0.000000
+    V1(C) = 1.0000*(+0 + 0.0000) = 0.000000
+    V1(D) = 1.0000*(+0 + 0.0000) = 0.000000
+    V1(E) = 1.0000*(+0 + 0.0000) = 0.000000
+  Sweep 2:
+    V2(A) = 0.6667*(+0 + 0.0000) + 0.3333*(-1 + 0.0000) = -0.333333
+    V2(B) = 1.0000*(+0 + 0.0000) = 0.000000
+    V2(C) = 1.0000*(+0 + 0.0000) = 0.000000
+    V2(D) = 1.0000*(+0 + 0.0000) = 0.000000
+    V2(E) = 1.0000*(+0 + 0.0000) = 0.000000
+
+=== Every-visit Monte Carlo ===
+  game 1: return from A = +1
+  game 1: return from B = +1
+  game 2: return from A = -1
+  game 3: return from C = +0
+  game 3: return from D = +0
+  game 3: return from E = +0
+  game 4: return from A = -1
+  game 4: return from B = -1
+  V(A) = -1/3 = -0.333333
+  V(B) = +0/2 = 0.000000
+  V(C) = +0/1 = 0.000000
+  V(D) = +0/1 = 0.000000
+  V(E) = +0/1 = 0.000000
+
+=== TD(0) ===
+  pass 1 game 1 step 1: V(A) old 0.000000, r +0, V(B) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 1 step 2: V(B) old 0.000000, r +1, V(END) 0.000000, target 1.000000, new 0.100000
+  pass 1 game 2 step 1: V(A) old 0.000000, r -1, V(END) 0.000000, target -1.000000, new -0.100000
+  pass 1 game 3 step 1: V(C) old 0.000000, r +0, V(D) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 3 step 2: V(D) old 0.000000, r +0, V(E) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 3 step 3: V(E) old 0.000000, r +0, V(END) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 4 step 1: V(A) old -0.100000, r +0, V(B) 0.100000, target 0.100000, new -0.080000
+  pass 1 game 4 step 2: V(B) old 0.100000, r -1, V(END) 0.000000, target -1.000000, new -0.010000
+  after pass 1: A=-0.080000, B=-0.010000, C=0.000000, D=0.000000, E=0.000000
+  pass 2 game 1 step 1: V(A) old -0.080000, r +0, V(B) -0.010000, target -0.010000, new -0.073000
+  pass 2 game 1 step 2: V(B) old -0.010000, r +1, V(END) 0.000000, target 1.000000, new 0.091000
+  pass 2 game 2 step 1: V(A) old -0.073000, r -1, V(END) 0.000000, target -1.000000, new -0.165700
+  pass 2 game 3 step 1: V(C) old 0.000000, r +0, V(D) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 3 step 2: V(D) old 0.000000, r +0, V(E) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 3 step 3: V(E) old 0.000000, r +0, V(END) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 4 step 1: V(A) old -0.165700, r +0, V(B) 0.091000, target 0.091000, new -0.140030
+  pass 2 game 4 step 2: V(B) old 0.091000, r -1, V(END) 0.000000, target -1.000000, new -0.018100
+  after pass 2: A=-0.140030, B=-0.018100, C=0.000000, D=0.000000, E=0.000000
+
+=== Q-learning ===
+  pass 1 game 1 step 1: Q(A,hit) old 0.000000, r +0, maxQ(B) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 1 step 2: Q(B,stick) old 0.000000, r +1, maxQ(END) 0.000000, target 1.000000, new 0.100000
+  pass 1 game 2 step 1: Q(A,hit) old 0.000000, r -1, maxQ(END) 0.000000, target -1.000000, new -0.100000
+  pass 1 game 3 step 1: Q(C,hit) old 0.000000, r +0, maxQ(D) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 3 step 2: Q(D,hit) old 0.000000, r +0, maxQ(E) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 3 step 3: Q(E,stick) old 0.000000, r +0, maxQ(END) 0.000000, target 0.000000, new 0.000000
+  pass 1 game 4 step 1: Q(A,hit) old -0.100000, r +0, maxQ(B) 0.100000, target 0.100000, new -0.080000
+  pass 1 game 4 step 2: Q(B,stick) old 0.100000, r -1, maxQ(END) 0.000000, target -1.000000, new -0.010000
+  pass 2 game 1 step 1: Q(A,hit) old -0.080000, r +0, maxQ(B) 0.000000, target 0.000000, new -0.072000
+  pass 2 game 1 step 2: Q(B,stick) old -0.010000, r +1, maxQ(END) 0.000000, target 1.000000, new 0.091000
+  pass 2 game 2 step 1: Q(A,hit) old -0.072000, r -1, maxQ(END) 0.000000, target -1.000000, new -0.164800
+  pass 2 game 3 step 1: Q(C,hit) old 0.000000, r +0, maxQ(D) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 3 step 2: Q(D,hit) old 0.000000, r +0, maxQ(E) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 3 step 3: Q(E,stick) old 0.000000, r +0, maxQ(END) 0.000000, target 0.000000, new 0.000000
+  pass 2 game 4 step 1: Q(A,hit) old -0.164800, r +0, maxQ(B) 0.091000, target 0.091000, new -0.139220
+  pass 2 game 4 step 2: Q(B,stick) old 0.091000, r -1, maxQ(END) 0.000000, target -1.000000, new -0.018100
+
+=== Final tables ===
+state      MB V2      MC V  MC N      TD V   Q stick     Q hit  greedy
+A       -0.33333  -0.33333     3  -0.14003   0.00000  -0.13922  stick  (untried: stick)
+B        0.00000   0.00000     2  -0.01810  -0.01810   0.00000  hit  (untried: hit)
+C        0.00000   0.00000     1   0.00000   0.00000   0.00000  tie  (untried: stick)
+D        0.00000   0.00000     1   0.00000   0.00000   0.00000  tie  (untried: stick)
+E        0.00000   0.00000     1   0.00000   0.00000   0.00000  tie  (untried: hit)
+
+=== Paper vs program ===
+  94 values compared, 94 with paper values, 0 differences >= 5e-4 (see comparison.csv)
+
+Outputs written to outputs/paper-replay/

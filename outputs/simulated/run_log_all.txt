@@ -1,0 +1,25 @@
+python 3.15.2
+gymnasium 1.4.0
+numpy 2.5.5
+matplotlib 3.11.2
+env: Blackjack-v1, natural=False, sab=False
+
+[fixed] seed 11: 10000 games, 17958 transitions, 0 cut-offs []
+[fixed] seed 22: 10000 games, 18036 transitions, 0 cut-offs []
+[fixed] seed 33: 10000 games, 17912 transitions, 0 cut-offs []
+[fixed] frequent/rare comparison (seed 11, 10,000 games):
+   (20, 10, 0): n=  606  MB +0.416  MC +0.416  TD +0.439
+   (19, 10, 0): n=  447  MB -0.729  MC -0.736  TD -0.723
+   (18, 10, 0): n=  415  MB -0.759  MC -0.737  TD -0.943
+   (16, 10, 0): n=  412  MB -0.634  MC -0.646  TD -0.706
+   (4, 6, 0): n=    1  MB -0.693  MC -1.000  TD +0.000
+   (4, 9, 0): n=    1  MB -0.488  MC +1.000  TD +0.000
+   (12, 4, 1): n=    1  MB -0.666  MC -1.000  TD -0.074
+   (12, 8, 1): n=    1  MB -0.114  MC -1.000  TD -0.007
+[Q] eps=0.2 seed=11: train mean -0.1464, cut-offs 0; eval Q -0.0690 (W4204/L4894/D902) vs baseline -0.3500 (W2962/L6462/D576)
+[Q] eps=0.2 seed=22: train mean -0.1519, cut-offs 0; eval Q -0.0638 (W4209/L4847/D944) vs baseline -0.3546 (W2935/L6481/D584)
+[Q] eps=0.2 seed=33: train mean -0.1471, cut-offs 0; eval Q -0.0763 (W4178/L4941/D881) vs baseline -0.3546 (W2950/L6496/D554)
+[Q] eps=0.0 seed=11: train mean -0.0842, cut-offs 0; eval Q -0.0798 (W4102/L4900/D998) vs baseline -0.3500 (W2962/L6462/D576)
+[Q] eps=0.0 seed=22: train mean -0.0801, cut-offs 0; eval Q -0.0748 (W4161/L4909/D930) vs baseline -0.3546 (W2935/L6481/D584)
+[Q] eps=0.0 seed=33: train mean -0.0755, cut-offs 0; eval Q -0.0650 (W4227/L4877/D896) vs baseline -0.3546 (W2950/L6496/D554)
+Done. Outputs in outputs/simulated/

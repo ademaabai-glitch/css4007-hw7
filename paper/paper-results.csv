@@ -1,0 +1,95 @@
+method,item,stage,paper_value
+model_based,"P(A,hit->B)",model,0.6667
+model_based,"R(A,hit->B)",model,0
+model_based,"P(A,hit->END)",model,0.3333
+model_based,"R(A,hit->END)",model,-1
+model_based,"P(B,stick->END)",model,1
+model_based,"R(B,stick->END)",model,0
+model_based,"P(C,hit->D)",model,1
+model_based,"R(C,hit->D)",model,0
+model_based,"P(D,hit->E)",model,1
+model_based,"R(D,hit->E)",model,0
+model_based,"P(E,stick->END)",model,1
+model_based,"R(E,stick->END)",model,0
+model_based,V(A),sweep1,-0.3333
+model_based,V(B),sweep1,0
+model_based,V(C),sweep1,0
+model_based,V(D),sweep1,0
+model_based,V(E),sweep1,0
+model_based,V(A),sweep2,-0.3333
+model_based,V(B),sweep2,0
+model_based,V(C),sweep2,0
+model_based,V(D),sweep2,0
+model_based,V(E),sweep2,0
+mc,V(A),final,-0.3333
+mc,N(A),final,3
+mc,V(B),final,0
+mc,N(B),final,2
+mc,V(C),final,0
+mc,N(C),final,1
+mc,V(D),final,0
+mc,N(D),final,1
+mc,V(E),final,0
+mc,N(E),final,1
+td,V(A),pass1 game1 step1,0
+td,V(B),pass1 game1 step2,0.1
+td,V(A),pass1 game2 step1,-0.1
+td,V(C),pass1 game3 step1,0
+td,V(D),pass1 game3 step2,0
+td,V(E),pass1 game3 step3,0
+td,V(A),pass1 game4 step1,-0.08
+td,V(B),pass1 game4 step2,-0.01
+td,V(A),after pass1,-0.08
+td,V(B),after pass1,-0.01
+td,V(C),after pass1,0
+td,V(D),after pass1,0
+td,V(E),after pass1,0
+td,V(A),pass2 game1 step1,-0.073
+td,V(B),pass2 game1 step2,0.091
+td,V(A),pass2 game2 step1,-0.1657
+td,V(C),pass2 game3 step1,0
+td,V(D),pass2 game3 step2,0
+td,V(E),pass2 game3 step3,0
+td,V(A),pass2 game4 step1,-0.14003
+td,V(B),pass2 game4 step2,-0.0181
+td,V(A),after pass2,-0.14003
+td,V(B),after pass2,-0.0181
+td,V(C),after pass2,0
+td,V(D),after pass2,0
+td,V(E),after pass2,0
+q,"Q(A,hit)",pass1 game1 step1,0
+q,"Q(B,stick)",pass1 game1 step2,0.1
+q,"Q(A,hit)",pass1 game2 step1,-0.1
+q,"Q(C,hit)",pass1 game3 step1,0
+q,"Q(D,hit)",pass1 game3 step2,0
+q,"Q(E,stick)",pass1 game3 step3,0
+q,"Q(A,hit)",pass1 game4 step1,-0.08
+q,"Q(B,stick)",pass1 game4 step2,-0.01
+q,"Q(A,stick)",after pass1,0
+q,"Q(A,hit)",after pass1,-0.08
+q,"Q(B,stick)",after pass1,-0.01
+q,"Q(B,hit)",after pass1,0
+q,"Q(C,stick)",after pass1,0
+q,"Q(C,hit)",after pass1,0
+q,"Q(D,stick)",after pass1,0
+q,"Q(D,hit)",after pass1,0
+q,"Q(E,stick)",after pass1,0
+q,"Q(E,hit)",after pass1,0
+q,"Q(A,hit)",pass2 game1 step1,-0.072
+q,"Q(B,stick)",pass2 game1 step2,0.091
+q,"Q(A,hit)",pass2 game2 step1,-0.1648
+q,"Q(C,hit)",pass2 game3 step1,0
+q,"Q(D,hit)",pass2 game3 step2,0
+q,"Q(E,stick)",pass2 game3 step3,0
+q,"Q(A,hit)",pass2 game4 step1,-0.13922
+q,"Q(B,stick)",pass2 game4 step2,-0.0181
+q,"Q(A,stick)",after pass2,0
+q,"Q(A,hit)",after pass2,-0.13922
+q,"Q(B,stick)",after pass2,-0.0181
+q,"Q(B,hit)",after pass2,0
+q,"Q(C,stick)",after pass2,0
+q,"Q(C,hit)",after pass2,0
+q,"Q(D,stick)",after pass2,0
+q,"Q(D,hit)",after pass2,0
+q,"Q(E,stick)",after pass2,0
+q,"Q(E,hit)",after pass2,0

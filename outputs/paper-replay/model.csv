@@ -1,0 +1,12 @@
+state,action,next_state,count,n_state_action,prob,mean_reward
+A,hit,B,2,3,0.6666666666666666,0.0
+A,hit,END,1,3,0.3333333333333333,-1.0
+B,stick,END,2,2,1.0,0.0
+C,hit,D,1,1,1.0,0.0
+D,hit,E,1,1,1.0,0.0
+E,stick,END,1,1,1.0,0.0
+A,stick,UNOBSERVED,0,0,,
+B,hit,UNOBSERVED,0,0,,
+C,stick,UNOBSERVED,0,0,,
+D,stick,UNOBSERVED,0,0,,
+E,hit,UNOBSERVED,0,0,,
